@@ -1,14 +1,11 @@
-#Funções de Manipulação do Database
 import sqlite3
 from .utils import ciclo_atual
 
 
-# ---------------- CONEXÃO ----------------
 conn = sqlite3.connect("financeiro.db", check_same_thread=False)
 cursor = conn.cursor()
 
 
-# ---------------- CRIAÇÃO DAS TABELAS ----------------
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS gastos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -30,7 +27,6 @@ CREATE TABLE IF NOT EXISTS entradas (
 conn.commit()
 
 
-# ---------------- ADICIONAR GASTO ----------------
 def add_gasto(valor, categoria):
     cursor.execute(
         "INSERT INTO gastos (valor, categoria) VALUES (?, ?)",
@@ -39,7 +35,6 @@ def add_gasto(valor, categoria):
     conn.commit()
 
 
-# ---------------- ADICIONAR ENTRADA ----------------
 def add_entrada(valor, categoria):
     cursor.execute(
         "INSERT INTO entradas (valor, categoria) VALUES (?, ?)",
@@ -48,7 +43,6 @@ def add_entrada(valor, categoria):
     conn.commit()
 
 
-# ---------------- TOTAL GASTOS DO CICLO ----------------
 def total_gastos_ciclo():
     inicio, fim = ciclo_atual()
 
@@ -62,7 +56,6 @@ def total_gastos_ciclo():
     return r if r else 0
 
 
-# ---------------- TOTAL ENTRADAS DO CICLO ----------------
 def total_entradas_ciclo():
     inicio, fim = ciclo_atual()
 
@@ -76,7 +69,6 @@ def total_entradas_ciclo():
     return r if r else 0
 
 
-# ---------------- SALDO DO CICLO ----------------
 def saldo_ciclo():
     entradas = total_entradas_ciclo()
     gastos = total_gastos_ciclo()
@@ -106,7 +98,6 @@ def apagar_gasto(gasto_id):
     """, (gasto_id,))
     conn.commit()
 
-# ---------------- CONSULTAS USADAS PELA IA ----------------
 def gastos_por_categoria(inicio, fim):
     cursor.execute("""
         SELECT categoria, SUM(valor), COUNT(*)
