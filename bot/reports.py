@@ -7,7 +7,7 @@ def gerar_relatorio():
     saldo = SALARIO - gasto - guardado
 
     return f"""
-📊 RELATÓRIO MENSAL
+RELATÓRIO MENSAL
 
 Salário: {SALARIO:.2f}
 Total gasto: {gasto:.2f}
