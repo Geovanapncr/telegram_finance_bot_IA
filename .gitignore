@@ -1,0 +1,21 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Segredos (use .env.example como modelo)
+.env
+
+# Bancos de dados com seus gastos pessoais
+*.db
+*.sqlite3
+data/
+
+# IDEs e sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
