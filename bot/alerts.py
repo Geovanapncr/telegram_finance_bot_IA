@@ -7,14 +7,14 @@ def verificar_alerta():
     limite = SALARIO * (1 - PORCENTAGEM_GUARDAR/100)
 
     if gasto >= limite:
-        return "⚠️ Você entrou no vermelho!"
+        return "Você entrou no vermelho!"
     elif gasto >= limite * 0.8:
-        return "⚠️ Atenção: você está perto do limite!"
+        return "Atenção: você está perto do limite!"
     return None
 
 def status_financeiro(total, limite):
     if total >= limite:
-        return "🔴 Você estourou o limite do ciclo."
+        return "Você estourou o limite do ciclo."
     elif total >= limite * 0.8:
-        return "🟡 Atenção: 80% do limite usado."
+        return "Atenção: 80% do limite usado."
     return None
