@@ -15,7 +15,6 @@ if IA_ATIVA:
 log = logging.getLogger(__name__)
 
 
-# ---------------- REGISTRO (usado com e sem IA) ----------------
 def registrar(tipo, valor, categoria, descricao=None):
     if tipo == "entrada":
         add_entrada(valor, categoria)
@@ -33,14 +32,12 @@ def registrar(tipo, valor, categoria, descricao=None):
 
 
 def interpretar_regex(texto):
-    # modo antigo: "35 mercado" ou "35,90 uber"
     match = re.search(r"(\d+(?:[.,]\d+)?)\s*(\w+)", texto.lower())
     if not match:
         return None
     return float(match.group(1).replace(",", ".")), match.group(2)
 
 
-# ---------------- MENSAGENS DE TEXTO ----------------
 async def mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE):
     texto = update.message.text
 
@@ -67,14 +64,12 @@ async def mensagem(update: Update, context: ContextTypes.DEFAULT_TYPE):
         except Exception:
             log.exception("Falha na IA, usando modo sem IA")
 
-    # sem IA (ou se a API falhar): formato "valor categoria"
     resultado = interpretar_regex(texto)
     if resultado:
         valor, categoria = resultado
         await update.message.reply_text(registrar("gasto", valor, categoria))
 
 
-# ---------------- COMANDOS ----------------
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     texto = (
         "Oi! Eu registro seus gastos e entradas 💸\n\n"
